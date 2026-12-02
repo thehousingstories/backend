@@ -31,7 +31,7 @@ const summary = (p) => ({
   token: p.token,
 });
 
-// Step 1: customer gives name + phone, we create the Razorpay order
+
 router.post('/order', limiter, async (req, res, next) => {
   try {
     const name = clean(req.body.name).slice(0, 80);

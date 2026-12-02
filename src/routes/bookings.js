@@ -197,7 +197,7 @@ router.post("/schedule", requireCustomer, async (req, res, next) => {
   }
 });
 
-// Verify any Razorpay payment (pass or single visit)
+
 router.post('/verify-payment', requireCustomer, async (req, res, next) => {
   try {
     const orderId = clean(req.body.orderId);
