@@ -14,6 +14,7 @@ import accountRoutes from './routes/account.js';
 import reelRoutes from './routes/reels.js';
 import quickRoutes from './routes/quick.js';
 import razorpayRoutes from './routes/razorpay.js';
+import seoRoutes from './routes/seo.js';
 import { notFound, errorHandler } from './middleware/errors.js';
 
 const app = express();
@@ -27,6 +28,7 @@ app.use(express.json({
   },
 }));
 app.use('/api/', rateLimit({ windowMs: 15 * 60 * 1000, limit: 300 }));
+app.use(seoRoutes); // public /sitemap.xml
 app.get('/api/health', (_req, res) => res.json({ status: 'ok', service: 'the-housing-stories-api' }));
 app.use('/api/auth', authRoutes);
 app.use('/api/properties', propertyRoutes);
