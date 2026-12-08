@@ -16,8 +16,16 @@ const MAX_ATTEMPTS = 5;
 const clean = (v) => String(v ?? '').trim();
 const normEmail = (v) => clean(v).toLowerCase();
 const normPhone = (v) => {
-  const s = clean(v).replace(/[\s()-]/g, '');
-  return /^\+?\d{10,14}$/.test(s) ? s : null;
+  const digits = String(v || "").replace(/\D/g, "");
+
+  const mobileNumber =
+    digits.length === 12 && digits.startsWith("91")
+      ? digits.slice(2)
+      : digits;
+
+  return /^[6-9]\d{9}$/.test(mobileNumber)
+    ? mobileNumber
+    : "";
 };
 const hashCode = (email, code) => crypto.createHmac('sha256', process.env.JWT_SECRET || '').update(`${email}:${code}`).digest('hex');
 const safeEqual = (a, b) => a.length === b.length && crypto.timingSafeEqual(Buffer.from(a), Buffer.from(b));

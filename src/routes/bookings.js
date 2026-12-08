@@ -13,10 +13,18 @@ const router = Router();
 const passFee = () => Number(process.env.SCHEDULING_FEE_INR) || 299;
 const singleFee = () => Number(process.env.SINGLE_VISIT_FEE_INR) || 149;
 const clean = (v) => String(v ?? '').trim();
-const normPhone = (v) => {
-  const value = clean(v).replace(/[\\s()-]/g, '');
-  return /^\\+?[0-9]{10,14}$/.test(value) ? value : null;
-};
+function normPhone(value) {
+  const digits = String(value || "").replace(/\D/g, "");
+
+  const mobileNumber =
+    digits.length === 12 && digits.startsWith("91")
+      ? digits.slice(2)
+      : digits;
+
+  return /^[6-9]\d{9}$/.test(mobileNumber)
+    ? mobileNumber
+    : "";
+}
 
 function parseTime(hhmm) {
   const m = /^([01]\\d|2[0-3]):([0-5]\\d)$/.exec(hhmm);
@@ -49,7 +57,7 @@ router.post('/schedule', optionalCustomer, async (req, res, next) => {
     const { propertyId, preferredDate, preferredTime } = req.body;
     const note = clean(req.body.note).slice(0, 1000);
     const name = customer?.name || clean(req.body.name).slice(0, 80);
-    const phone = customer?.phone || normPhone(req.body.phone);
+    const phone = normPhone(customer?.phone || req.body.phone);
     const email = customer?.email || '';
     if (!propertyId || !preferredDate || !preferredTime) return res.status(400).json({ message: 'Please choose a date and a time slot.' });
     if (name.length < 2) return res.status(400).json({ message: 'Please enter your name.' });
