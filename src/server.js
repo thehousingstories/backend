@@ -13,7 +13,7 @@ import statsRoutes from './routes/stats.js';
 import accountRoutes from './routes/account.js';
 import reelRoutes from './routes/reels.js';
 import quickRoutes from './routes/quick.js';
-import famGatewayRoutes from './routes/famgateway.js';
+import razorpayRoutes from './routes/razorpay.js';
 import { notFound, errorHandler } from './middleware/errors.js';
 
 const app = express();
@@ -30,7 +30,7 @@ app.use('/api/', rateLimit({ windowMs: 15 * 60 * 1000, limit: 300 }));
 app.get('/api/health', (_req, res) => res.json({ status: 'ok', service: 'the-housing-stories-api' }));
 app.use('/api/auth', authRoutes);
 app.use('/api/properties', propertyRoutes);
-app.use('/api/famgateway', famGatewayRoutes);
+app.use('/api/razorpay', razorpayRoutes);
 app.use('/api/bookings', bookingRoutes);
 app.use('/api/testimonials', testimonialRoutes);
 app.use('/api/uploads', uploadRoutes);
@@ -45,6 +45,7 @@ app.get('/api/config', (_req, res) => res.json({
   fee: Number(process.env.SCHEDULING_FEE_INR) || 299,
   singleFee: Number(process.env.SINGLE_VISIT_FEE_INR) || 149,
   quickFee: Number(process.env.QUICK_PAY_FEE_INR) || 99,
+  paymentProvider: 'Razorpay',
 }));
 app.use(notFound);
 app.use(errorHandler);

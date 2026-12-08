@@ -25,7 +25,7 @@ const otpLimiter = rateLimit({ windowMs: 15 * 60 * 1000, limit: 15, standardHead
 
 const publicCustomer = (c) => ({
   id: c._id, name: c.name, email: c.email, phone: c.phone, emailVerified: c.emailVerified,
-  schedulingPaid: c.schedulingPaid, paidAt: c.paidAt, amountPaid: c.amountPaid, paymentId: c.famgatewayTransactionId, createdAt: c.createdAt,
+  schedulingPaid: c.schedulingPaid, paidAt: c.paidAt, amountPaid: c.amountPaid, paymentId: c.razorpayPaymentId, createdAt: c.createdAt,
 });
 
 // Step 1: send a 6-digit code to the email (login or signup)
